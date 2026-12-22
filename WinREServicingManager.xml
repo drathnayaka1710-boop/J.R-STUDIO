@@ -1,0 +1,307 @@
+"use strict";
+
+/* ---------- 1. Preloader: count to 100, then slide away ---------- */
+const preloader = document.getElementById("preloader");
+const preloaderCount = document.getElementById("preloaderCount");
+
+(function runPreloader() {
+  let progress = 0;
+  const tick = setInterval(() => {
+    // Ease toward 100 with small random steps for an organic feel
+    progress = Math.min(100, progress + Math.floor(Math.random() * 12) + 4);
+    preloaderCount.textContent = progress;
+    if (progress >= 100) {
+      clearInterval(tick);
+      setTimeout(() => {
+        preloader.classList.add("is-done");
+        document.body.style.overflow = "";          // re-enable scrolling
+      }, 350);
+    }
+  }, 90);
+  document.body.style.overflow = "hidden";            // lock scroll while loading
+})();
+
+/* ---------- 2. Custom cursor: dot follows instantly, ring with lag ---------- */
+const cursorDot = document.getElementById("cursorDot");
+const cursorRing = document.getElementById("cursorRing");
+
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+  window.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+  });
+
+  // Ring eases toward the mouse each frame for a buttery trail effect
+  (function animateRing() {
+    ringX += (mouseX - ringX) * 0.16;
+    ringY += (mouseY - ringY) * 0.16;
+    cursorRing.style.transform = `translate(${ringX}px, ${ringY}px)`;
+    requestAnimationFrame(animateRing);
+  })();
+
+  // Grow the ring over any interactive element
+  const bindCursorHover = () => {
+    document.querySelectorAll("a, button, [data-hover]").forEach((el) => {
+      el.addEventListener("mouseenter", () => cursorRing.classList.add("is-hover"));
+      el.addEventListener("mouseleave", () => cursorRing.classList.remove("is-hover"));
+    });
+  };
+  bindCursorHover();
+} else {
+  cursorDot.remove();
+  cursorRing.remove();
+}
+
+/* ---------- 3. Header: shrink on scroll, hide on scroll down, spy on sections ---------- */
+const header = document.getElementById("header");
+const toTop = document.getElementById("toTop");
+const navLinks = document.querySelectorAll(".nav__link");
+const sections = document.querySelectorAll("main section[id]");
+let lastY = 0;
+
+window.addEventListener("scroll", () => {
+  const y = window.scrollY;
+
+  header.classList.toggle("is-scrolled", y > 40);
+  // Hide header when scrolling down (past hero), reveal when scrolling up
+  header.classList.toggle("is-hidden", y > lastY && y > 500 && !mobileMenu.classList.contains("is-open"));
+  toTop.classList.toggle("is-visible", y > 700);
+
+  lastY = y;
+}, { passive: true });
+
+toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+// Scroll-spy: highlight the nav link of the section in view
+const spy = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    navLinks.forEach((link) =>
+      link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`)
+    );
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+sections.forEach((s) => spy.observe(s));
+
+/* ---------- 4. Mobile hamburger menu ---------- */
+const hamburger = document.getElementById("hamburger");
+const mobileMenu = document.getElementById("mobileMenu");
+const mobileLinks = document.querySelectorAll(".mobile-menu__link");
+
+function toggleMenu(forceClose = false) {
+  const open = forceClose ? false : !mobileMenu.classList.contains("is-open");
+  mobileMenu.classList.toggle("is-open", open);
+  hamburger.classList.toggle("is-open", open);
+  hamburger.setAttribute("aria-expanded", open);
+  mobileMenu.setAttribute("aria-hidden", !open);
+  document.body.style.overflow = open ? "hidden" : "";
+}
+hamburger.addEventListener("click", () => toggleMenu());
+mobileLinks.forEach((link) => link.addEventListener("click", () => toggleMenu(true)));
+
+/* ---------- 5. Reveal-on-scroll: add .is-visible when entering viewport ---------- */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("is-visible");
+      revealObserver.unobserve(entry.target);   // animate only once
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+/* ---------- 6. Animated counters in the About stats ---------- */
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = +el.dataset.count;
+    const duration = 1600;                       // ms
+    const start = performance.now();
+
+    (function step(now) {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);      // ease-out cubic
+      el.textContent = Math.round(target * eased);
+      if (t < 1) requestAnimationFrame(step);
+    })(performance.now());
+
+    counterObserver.unobserve(el);
+  });
+}, { threshold: 0.6 });
+document.querySelectorAll(".stat__num").forEach((el) => counterObserver.observe(el));
+
+/* ---------- 7. Photography lightbox ---------- */
+const galleryItems = [...document.querySelectorAll(".gallery__item")];
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxCaption = document.getElementById("lightboxCaption");
+let currentIndex = 0;
+
+function openLightbox(index) {
+  currentIndex = index;
+  updateLightbox();
+  lightbox.classList.add("is-open");
+  lightbox.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+function closeLightbox() {
+  lightbox.classList.remove("is-open");
+  lightbox.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+function updateLightbox() {
+  const item = galleryItems[currentIndex];
+  const img = item.querySelector("img");
+  lightboxImg.src = img.src.replace("w=1000", "w=1600").replace("w=1400", "w=1800");
+  lightboxImg.alt = img.alt;
+  const [title, meta] = item.querySelectorAll(".gallery__caption span");
+  lightboxCaption.textContent = `${title.textContent} — ${meta.textContent}`;
+  // Preload neighbours so arrows feel instant
+  [1, -1].forEach((d) => {
+    const n = galleryItems[(currentIndex + d + galleryItems.length) % galleryItems.length];
+    new Image().src = n.querySelector("img").src;
+  });
+}
+function stepLightbox(dir) {
+  currentIndex = (currentIndex + dir + galleryItems.length) % galleryItems.length;
+  updateLightbox();
+}
+
+galleryItems.forEach((item, i) => item.addEventListener("click", () => openLightbox(i)));
+document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+document.getElementById("lightboxPrev").addEventListener("click", () => stepLightbox(-1));
+document.getElementById("lightboxNext").addEventListener("click", () => stepLightbox(1));
+lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+
+// Keyboard support: arrows navigate, Escape closes
+document.addEventListener("keydown", (e) => {
+  if (lightbox.classList.contains("is-open")) {
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") stepLightbox(-1);
+    if (e.key === "ArrowRight") stepLightbox(1);
+  }
+  if (e.key === "Escape" && videoModal.classList.contains("is-open")) closeVideo();
+});
+
+/* ---------- 8. Video popup player ---------- */
+const videoModal = document.getElementById("videoModal");
+const videoPlayer = document.getElementById("videoPlayer");
+const videoTitle = document.getElementById("videoTitle");
+
+function openVideo(src, title) {
+  videoTitle.textContent = title;
+  videoPlayer.src = src;
+  videoModal.classList.add("is-open");
+  videoModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  videoPlayer.play().catch(() => {});           // some browsers block until user gesture
+}
+function closeVideo() {
+  videoPlayer.pause();
+  videoPlayer.removeAttribute("src");            // stop buffering too
+  videoPlayer.load();
+  videoModal.classList.remove("is-open");
+  videoModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+document.querySelectorAll(".video-card").forEach((card) => {
+  card.addEventListener("click", () =>
+    openVideo(card.dataset.video, card.dataset.title)
+  );
+});
+document.getElementById("videoClose").addEventListener("click", closeVideo);
+document.getElementById("videoBackdrop").addEventListener("click", closeVideo);
+
+/* ---------- 9. Creative-text quote rotator ---------- */
+const quotes = [
+  { text: "Design is the silent ambassador of your brand — we make sure it speaks eloquently.", author: "J.R Studio Manifesto" },
+  { text: "Every photograph is a poem written in light; every website, a story that never stops turning its page.", author: "Studio Journal, Vol. II" },
+  { text: "We don't chase trends. We build digital experiences that outlive them.", author: "Creative Director, J.R Studio" },
+  { text: "Code is our canvas, motion is our voice, and curiosity is the compass.", author: "Development Team" },
+];
+const quoteText = document.getElementById("quoteText");
+const quoteAuthor = document.getElementById("quoteAuthor");
+const quoteDots = document.getElementById("quoteDots");
+let quoteIndex = 0, quoteTimer;
+
+// Build dot controls
+quotes.forEach((_, i) => {
+  const dot = document.createElement("button");
+  dot.setAttribute("role", "tab");
+  dot.setAttribute("aria-label", `Quote ${i + 1}`);
+  dot.addEventListener("click", () => showQuote(i, true));
+  quoteDots.appendChild(dot);
+});
+const dots = [...quoteDots.children];
+
+function showQuote(i, manual = false) {
+  quoteIndex = i;
+  quoteText.classList.add("is-fading");
+  quoteAuthor.classList.add("is-fading");
+  dots.forEach((d, di) => d.classList.toggle("is-active", di === i));
+
+  setTimeout(() => {
+    quoteText.textContent = quotes[i].text;
+    quoteAuthor.textContent = `— ${quotes[i].author}`;
+    quoteText.classList.remove("is-fading");
+    quoteAuthor.classList.remove("is-fading");
+  }, 450);
+
+  if (manual) restartQuoteTimer();
+}
+function restartQuoteTimer() {
+  clearInterval(quoteTimer);
+  quoteTimer = setInterval(() => showQuote((quoteIndex + 1) % quotes.length), 6000);
+}
+dots[0].classList.add("is-active");
+restartQuoteTimer();
+
+/* ---------- 10. Contact form validation ---------- */
+const form = document.getElementById("contactForm");
+const successMsg = document.getElementById("formSuccess");
+
+const validators = {
+  name:    (v) => v.trim().length >= 2      || "Please enter your name (2+ characters).",
+  email:   (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || "Please enter a valid email address.",
+  message: (v) => v.trim().length >= 10     || "Please write at least 10 characters.",
+};
+
+function validateField(input) {
+  const rule = validators[input.name];
+  const result = rule(input.value);
+  const field = input.closest(".form__field");
+  const errorEl = field.querySelector(".form__error");
+  const valid = result === true;
+  field.classList.toggle("has-error", !valid);
+  errorEl.textContent = valid ? "" : result;
+  return valid;
+}
+
+// Live validation: check on blur, clear errors while typing
+form.querySelectorAll("input, textarea").forEach((input) => {
+  input.addEventListener("blur", () => validateField(input));
+  input.addEventListener("input", () => {
+    if (input.closest(".form__field").classList.contains("has-error")) validateField(input);
+  });
+});
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const inputs = [...form.querySelectorAll("input, textarea")];
+  const allValid = inputs.map(validateField).every(Boolean);
+  if (!allValid) return;
+
+  // Simulate async send, then confirm
+  const btn = form.querySelector(".form__submit-label");
+  btn.textContent = "Sending...";
+  setTimeout(() => {
+    btn.textContent = "Send Message";
+    successMsg.textContent = "Thank you! Your message has been sent — we will reply within 24 hours.";
+    form.reset();
+    setTimeout(() => (successMsg.textContent = ""), 6000);
+  }, 1200);
+});

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       J.R STUDIO — Creative Web Development & Digital Media
+       index.html — structure for all seven sections
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J.R STUDIO — Creativity Meets Digital Excellence</title>
+  <meta name="description" content="J.R STUDIO is a creative web development and digital media studio crafting photography, film, creative writing and award-worthy websites." />
+
+  <!-- Favicon: minimal J.R mark -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='32' y='42' font-family='Arial Black' font-size='26' font-weight='900' fill='%23e8c15a' text-anchor='middle'%3EJR%3C/text%3E%3C/svg%3E" />
+
+  <!-- Typography: Syne (display) + Space Grotesk (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+<base target="_blank">
+</head>
+<body>
+
+  <!-- ===================== PRELOADER ===================== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <span class="preloader__word">J.R</span>
+      <span class="preloader__count" id="preloaderCount">0</span>
+    </div>
+  </div>
+
+  <!-- ===================== CUSTOM CURSOR (desktop) ===================== -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="Main navigation">
+      <!-- Logo -->
+      <a href="#home" class="logo" data-hover>
+        J.R<span class="logo__thin">STUDIO</span><span class="logo__dot">.</span>
+      </a>
+
+      <!-- Desktop menu -->
+      <ul class="nav__list" id="navList">
+        <li><a href="#home"        class="nav__link is-active" data-hover>Home</a></li>
+        <li><a href="#about"       class="nav__link" data-hover>About</a></li>
+        <li><a href="#photography" class="nav__link" data-hover>Photography</a></li>
+        <li><a href="#videos"      class="nav__link" data-hover>Videos</a></li>
+        <li><a href="#text"        class="nav__link" data-hover>Creative Text</a></li>
+        <li><a href="#web"         class="nav__link" data-hover>Web Development</a></li>
+        <li><a href="#contact"     class="nav__cta"  data-hover>Let&rsquo;s Talk</a></li>
+      </ul>
+
+      <!-- Hamburger (mobile) -->
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" data-hover>
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile overlay menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <ul class="mobile-menu__list">
+      <li><a href="#home"        class="mobile-menu__link">Home</a></li>
+      <li><a href="#about"       class="mobile-menu__link">About</a></li>
+      <li><a href="#photography" class="mobile-menu__link">Photography</a></li>
+      <li><a href="#videos"      class="mobile-menu__link">Videos</a></li>
+      <li><a href="#text"        class="mobile-menu__link">Creative Text</a></li>
+      <li><a href="#web"         class="mobile-menu__link">Web Development</a></li>
+      <li><a href="#contact"     class="mobile-menu__link">Contact</a></li>
+    </ul>
+    <p class="mobile-menu__footer">hello@jrstudio.com</p>
+  </div>
+
+  <main id="main">
+
+    <!-- ===================== 1. HERO ===================== -->
+    <section class="hero" id="home">
+      <!-- Layered background: image + gradients + grain -->
+      <div class="hero__bg" role="img" aria-label="Dark creative studio atmosphere"></div>
+      <div class="hero__vignette"></div>
+
+      <div class="container hero__inner">
+        <p class="hero__eyebrow reveal">
+          <span class="hero__eyebrow-line"></span>
+          Creative Web &amp; Digital Media Studio
+        </p>
+
+        <h1 class="hero__title" aria-label="Creativity meets digital excellence">
+          <!-- Each word wrapped for staggered entrance -->
+          <span class="hero__word"><span>CREATIVITY</span></span>
+          <span class="hero__word"><span>MEETS</span></span>
+          <span class="hero__word hero__word--accent"><span>DIGITAL</span></span>
+          <span class="hero__word"><span>EXCELLENCE.</span></span>
+        </h1>
+
+        <p class="hero__subtitle reveal">We Create. We Design. We Inspire.</p>
+
+        <div class="hero__actions reveal">
+          <a href="#photography" class="btn btn--solid" data-hover>
+            Explore Our Work
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#about" class="btn btn--ghost" data-hover>Our Story</a>
+        </div>
+      </div>
+
+      <!-- Scroll cue -->
+      <a href="#about" class="hero__scroll" data-hover aria-label="Scroll down">
+        <span class="hero__scroll-track"><span class="hero__scroll-thumb"></span></span>
+        Scroll
+      </a>
+    </section>
+
+    <!-- ===================== MARQUEE STRIP ===================== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Photography <i>&#10022;</i> Videography <i>&#10022;</i> Web Development <i>&#10022;</i> Creative Direction <i>&#10022;</i> Brand Identity <i>&#10022;</i> </span>
+        <span>Photography <i>&#10022;</i> Videography <i>&#10022;</i> Web Development <i>&#10022;</i> Creative Direction <i>&#10022;</i> Brand Identity <i>&#10022;</i> </span>
+      </div>
+    </div>
+
+    <!-- ===================== 2. ABOUT ===================== -->
+    <section class="about section" id="about">
+      <div class="container about__grid">
+        <!-- Collage of studio images -->
+        <div class="about__media reveal">
+          <figure class="about__img about__img--tall">
+            <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?q=80&w=900&auto=format&fit=crop" alt="Designer working in a creative studio" loading="lazy" />
+          </figure>
+          <figure class="about__img about__img--offset">
+            <img src="https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?q=80&w=900&auto=format&fit=crop" alt="Laptop and coffee on a studio desk" loading="lazy" />
+          </figure>
+          <span class="about__badge">EST.<br>2018</span>
+        </div>
+
+        <div class="about__content">
+          <p class="section__label reveal">01 — About Us</p>
+          <h2 class="section__title reveal">A studio built on <em>curiosity</em> &amp; craft.</h2>
+          <p class="about__text reveal">
+            J.R STUDIO is an independent creative practice where web development, photography,
+            videography and the written word collide. We believe every pixel has a purpose and
+            every frame tells a story — our job is to make sure yours is unforgettable.
+          </p>
+          <p class="about__text reveal">
+            From cinematic brand films to performant, hand-coded websites and editorial-grade
+            imagery, we handle the full digital journey under one roof — strategy, design,
+            development and delivery.
+          </p>
+
+          <!-- Animated counters -->
+          <div class="stats reveal">
+            <div class="stat"><span class="stat__num" data-count="8">0</span><span class="stat__suffix">+</span><p class="stat__label">Years of Craft</p></div>
+            <div class="stat"><span class="stat__num" data-count="120">0</span><span class="stat__suffix">+</span><p class="stat__label">Projects Delivered</p></div>
+            <div class="stat"><span class="stat__num" data-count="60">0</span><span class="stat__suffix">+</span><p class="stat__label">Happy Clients</p></div>
+            <div class="stat"><span class="stat__num" data-count="14">0</span><span class="stat__suffix"></span><p class="stat__label">Design Awards</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. PHOTOGRAPHY ===================== -->
+    <section class="gallery section" id="photography">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="section__label reveal">02 — Photography</p>
+            <h2 class="section__title reveal">Frames that <em>breathe.</em></h2>
+          </div>
+          <p class="section__count reveal">( 08 Selected Works )</p>
+        </div>
+
+        <!-- Grid gallery: click any image to open the lightbox -->
+        <div class="gallery__grid" id="galleryGrid">
+          <figure class="gallery__item gallery__item--wide reveal" data-hover>
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1400&auto=format&fit=crop" alt="Misty mountain peaks at dawn" loading="lazy" />
+            <figcaption class="gallery__caption"><span>Alpine Silence</span><span>Landscape / 2025</span></figcaption>
+          </figure>
+          <figure class="gallery__item reveal" data-hover>
+            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1000&auto=format&fit=crop" alt="Vintage film camera on a tripod" loading="lazy" />
+            <figcaption class="gallery__caption"><span>Analog Soul</span><span>Still Life / 2025</span></figcaption>
+          </figure>
+          <figure class="gallery__item reveal" data-hover>
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1000&auto=format&fit=crop" alt="Starry night sky over snowy mountains" loading="lazy" />
+            <figcaption class="gallery__caption"><span>Northern Dreams</span><span>Astro / 2024</span></figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--tall reveal" data-hover>
+            <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1000&auto=format&fit=crop" alt="Creative portrait in dramatic light" loading="lazy" />
+            <figcaption class="gallery__caption"><span>Chiaroscuro</span><span>Portrait / 2025</span></figcaption>
+          </figure>
+          <figure class="gallery__item reveal" data-hover>
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1000&auto=format&fit=crop" alt="Sunlight streaming through a dark forest" loading="lazy" />
+            <figcaption class="gallery__caption"><span>Cathedral Light</span><span>Nature / 2024</span></figcaption>
+          </figure>
+          <figure class="gallery__item reveal" data-hover>
+            <img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?q=80&w=1000&auto=format&fit=crop" alt="Minimal beach scene with soft tones" loading="lazy" />
+            <figcaption class="gallery__caption"><span>Soft Horizon</span><span>Minimal / 2025</span></figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--wide reveal" data-hover>
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1400&auto=format&fit=crop" alt="Modern architecture interior with clean lines" loading="lazy" />
+            <figcaption class="gallery__caption"><span>Concrete Poetry</span><span>Architecture / 2024</span></figcaption>
+          </figure>
+          <figure class="gallery__item reveal" data-hover>
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=1000&auto=format&fit=crop" alt="Fog rolling over green hills" loading="lazy" />
+            <figcaption class="gallery__caption"><span>Velvet Fog</span><span>Landscape / 2025</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. VIDEO GALLERY ===================== -->
+    <section class="videos section" id="videos">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="section__label reveal">03 — Video Gallery</p>
+            <h2 class="section__title reveal">Motion with <em>meaning.</em></h2>
+          </div>
+          <p class="section__count reveal">( Showreels &amp; Films )</p>
+        </div>
+
+        <div class="videos__grid">
+          <!-- data-video points to the mp4 opened in the popup player -->
+          <article class="video-card reveal" data-hover data-video="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+                   data-title="Ember — Brand Film">
+            <div class="video-card__thumb">
+              <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1200&auto=format&fit=crop" alt="Cinematic studio lighting rig" loading="lazy" />
+              <span class="video-card__play" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <span class="video-card__duration">00:15</span>
+            </div>
+            <div class="video-card__meta">
+              <h3>Ember</h3>
+              <p>Brand Film &mdash; Direction / Edit</p>
+            </div>
+          </article>
+
+          <article class="video-card reveal" data-hover data-video="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
+                   data-title="Wander — Travel Short">
+            <div class="video-card__thumb">
+              <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=1200&auto=format&fit=crop" alt="Film clapperboard on set" loading="lazy" />
+              <span class="video-card__play" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <span class="video-card__duration">00:15</span>
+            </div>
+            <div class="video-card__meta">
+              <h3>Wander</h3>
+              <p>Travel Short &mdash; Cinematography</p>
+            </div>
+          </article>
+
+          <article class="video-card reveal" data-hover data-video="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"
+                   data-title="Velocity — Product Teaser">
+            <div class="video-card__thumb">
+              <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1200&auto=format&fit=crop" alt="Creative team reviewing footage" loading="lazy" />
+              <span class="video-card__play" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <span class="video-card__duration">00:15</span>
+            </div>
+            <div class="video-card__meta">
+              <h3>Velocity</h3>
+              <p>Product Teaser &mdash; Motion Design</p>
+            </div>
+          </article>
+
+          <article class="video-card reveal" data-hover data-video="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"
+                   data-title="Mono — Title Sequence">
+            <div class="video-card__thumb">
+              <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1200&auto=format&fit=crop" alt="Retro screen glowing in the dark" loading="lazy" />
+              <span class="video-card__play" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <span class="video-card__duration">00:15</span>
+            </div>
+            <div class="video-card__meta">
+              <h3>Mono</h3>
+              <p>Title Sequence &mdash; Art Direction</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. CREATIVE TEXT ===================== -->
+    <section class="text section" id="text">
+      <div class="container">
+        <p class="section__label reveal">04 — Creative Text</p>
+
+        <!-- Oversized typographic statement -->
+        <h2 class="text__statement reveal">
+          We write in <em>light</em>, we code in <em>emotion</em>,
+          and we design the space <em>between</em> them.
+        </h2>
+
+        <!-- Rotating quote carousel -->
+        <div class="quote reveal" id="quoteBox">
+          <svg class="quote__mark" width="48" height="48" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M9.6 4C5.9 6 3.5 9.2 3.5 13.6c0 3.4 2 6.4 5.1 6.4 2.5 0 4.4-1.9 4.4-4.4 0-2.4-1.7-4.1-4-4.1-.4 0-1 .1-1.1.2.3-2.2 2.3-4.6 4.3-5.8L9.6 4zm10 0c-3.6 2-6.1 5.2-6.1 9.6 0 3.4 2.1 6.4 5.1 6.4 2.5 0 4.4-1.9 4.4-4.4 0-2.4-1.7-4.1-4-4.1-.4 0-.9.1-1 .2.3-2.2 2.2-4.6 4.2-5.8L19.6 4z"/>
+          </svg>
+          <blockquote class="quote__body" id="quoteText">
+            Design is the silent ambassador of your brand — we make sure it speaks eloquently.
+          </blockquote>
+          <p class="quote__author" id="quoteAuthor">— J.R Studio Manifesto</p>
+          <div class="quote__dots" id="quoteDots" role="tablist" aria-label="Quotes"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. WEB DEVELOPMENT ===================== -->
+    <section class="web section" id="web">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="section__label reveal">05 — Web Development</p>
+            <h2 class="section__title reveal">Sites that <em>perform.</em></h2>
+          </div>
+          <p class="section__count reveal">( 04 Case Studies )</p>
+        </div>
+
+        <div class="web__grid">
+          <!-- Project card: browser chrome + screenshot + info -->
+          <article class="project reveal" data-hover>
+            <div class="project__shot">
+              <div class="project__bar"><i></i><i></i><i></i></div>
+              <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=1200&auto=format&fit=crop" alt="Noir Atelier e-commerce interface on a laptop" loading="lazy" />
+              <span class="project__view">View Case</span>
+            </div>
+            <div class="project__info">
+              <span class="project__index">01</span>
+              <h3>Noir Atelier</h3>
+              <p>Headless e-commerce experience for a luxury fashion house — 98 Lighthouse performance score and a 3&times; conversion lift after launch.</p>
+              <ul class="project__tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Shopify</li></ul>
+            </div>
+          </article>
+
+          <article class="project reveal" data-hover>
+            <div class="project__shot">
+              <div class="project__bar"><i></i><i></i><i></i></div>
+              <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1200&auto=format&fit=crop" alt="Pulse analytics dashboard with code" loading="lazy" />
+              <span class="project__view">View Case</span>
+            </div>
+            <div class="project__info">
+              <span class="project__index">02</span>
+              <h3>Pulse Analytics</h3>
+              <p>Real-time data platform UI with animated visualisations, dark-mode first design and a fully responsive component system.</p>
+              <ul class="project__tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Chart.js</li></ul>
+            </div>
+          </article>
+
+          <article class="project reveal" data-hover>
+            <div class="project__shot">
+              <div class="project__bar"><i></i><i></i><i></i></div>
+              <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="Terra travel platform code on screen" loading="lazy" />
+              <span class="project__view">View Case</span>
+            </div>
+            <div class="project__info">
+              <span class="project__index">03</span>
+              <h3>Terra Travel</h3>
+              <p>Editorial travel journal with cinematic scroll animations, offline-ready pages and buttery 60fps page transitions.</p>
+              <ul class="project__tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>GSAP</li></ul>
+            </div>
+          </article>
+
+          <article class="project reveal" data-hover>
+            <div class="project__shot">
+              <div class="project__bar"><i></i><i></i><i></i></div>
+              <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?q=80&w=1200&auto=format&fit=crop" alt="Lumen portfolio design workspace" loading="lazy" />
+              <span class="project__view">View Case</span>
+            </div>
+            <div class="project__info">
+              <span class="project__index">04</span>
+              <h3>Lumen Portfolio</h3>
+              <p>Award-nominated artist portfolio featuring WebGL-style hover galleries, custom cursor physics and semantic, accessible markup.</p>
+              <ul class="project__tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Canvas</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. CONTACT ===================== -->
+    <section class="contact section" id="contact">
+      <div class="container contact__grid">
+        <div class="contact__info">
+          <p class="section__label reveal">06 — Contact Us</p>
+          <h2 class="section__title reveal">Let&rsquo;s make something <em>extraordinary.</em></h2>
+          <p class="contact__text reveal">Tell us about your project — a website, a film, a campaign, or all three. We reply within 24 hours.</p>
+
+          <a class="contact__email reveal" href="mailto:hello@jrstudio.com" data-hover>hello@jrstudio.com</a>
+
+          <div class="contact__socials reveal">
+            <a href="#" aria-label="Instagram" data-hover><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="#" aria-label="YouTube" data-hover><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 12s0-3.5-.4-5c-.2-.9-.9-1.6-1.8-1.8C18.2 4.8 12 4.8 12 4.8s-6.2 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 8.5 2 12 2 12s0 3.5.4 5c.2.9.9 1.6 1.8 1.8 1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4c-.9-.2 1.6-.9 1.8-1.8.4-1.5.4-5 .4-5z" transform="scale(.95) translate(.6,.6)"/><path d="M10 9.5v5l4.5-2.5L10 9.5z" fill="currentColor" stroke="none"/></svg></a>
+            <a href="#" aria-label="X (Twitter)" data-hover><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.4 22H3.2l7.3-8.3L1 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg></a>
+            <a href="#" aria-label="LinkedIn" data-hover><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.2 8h4.6v14H.2V8zm7.6 0h4.4v1.9h.1c.6-1.1 2.1-2.3 4.3-2.3 4.6 0 5.4 3 5.4 6.9V22h-4.6v-6.5c0-1.6 0-3.6-2.2-3.6s-2.6 1.7-2.6 3.5V22H7.8V8z"/></svg></a>
+            <a href="#" aria-label="Dribbble" data-hover><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M8.6 3.2c3.6 4.2 5.7 9 6.8 17M3.4 9.4c5.5 1.6 12.2 1 17.2-3.3M2.2 14.6c4.8-2.4 11.6-2 18 2.4"/></svg></a>
+          </div>
+
+          <p class="contact__location reveal">Based in Colombo &mdash; working worldwide.</p>
+        </div>
+
+        <!-- Contact form (validated in script.js) -->
+        <form class="form reveal" id="contactForm" novalidate>
+          <div class="form__field">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="John Reeves" required />
+            <span class="form__error" id="nameError"></span>
+          </div>
+          <div class="form__field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="john@company.com" required />
+            <span class="form__error" id="emailError"></span>
+          </div>
+          <div class="form__field">
+            <label for="message">Your Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell us about your project..." required></textarea>
+            <span class="form__error" id="messageError"></span>
+          </div>
+          <button type="submit" class="btn btn--solid form__submit" data-hover>
+            <span class="form__submit-label">Send Message</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <p class="form__success" id="formSuccess" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__brand" aria-hidden="true">J.R STUDIO</p>
+      <div class="footer__row">
+        <nav class="footer__links" aria-label="Footer navigation">
+          <a href="#home" data-hover>Home</a>
+          <a href="#about" data-hover>About</a>
+          <a href="#photography" data-hover>Photography</a>
+          <a href="#videos" data-hover>Videos</a>
+          <a href="#text" data-hover>Creative Text</a>
+          <a href="#web" data-hover>Web Development</a>
+          <a href="#contact" data-hover>Contact</a>
+        </nav>
+        <p class="footer__copy">&copy; 2026 J.R STUDIO. Crafted with passion &amp; pixels.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== LIGHTBOX (photography) ===================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Close viewer" data-hover>&times;</button>
+    <button class="lightbox__arrow lightbox__arrow--prev" id="lightboxPrev" aria-label="Previous image" data-hover>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <figure class="lightbox__stage">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption class="lightbox__caption" id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox__arrow lightbox__arrow--next" id="lightboxNext" aria-label="Next image" data-hover>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <!-- ===================== VIDEO POPUP PLAYER ===================== -->
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Video player" aria-hidden="true">
+    <div class="video-modal__backdrop" id="videoBackdrop"></div>
+    <div class="video-modal__box">
+      <p class="video-modal__title" id="videoTitle"></p>
+      <video id="videoPlayer" controls playsinline preload="metadata"></video>
+      <button class="video-modal__close" id="videoClose" aria-label="Close player" data-hover>&times;</button>
+    </div>
+  </div>
+
+  <!-- Back-to-top floating button -->
+  <button class="to-top" id="toTop" aria-label="Back to top" data-hover>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
